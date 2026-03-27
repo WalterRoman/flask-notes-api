@@ -1,0 +1,25 @@
+apiVersion: apps/v1   #Kubernetes API version
+kind: Deployment      #we are creating a deployment
+
+metadata:
+  name: notes-api     #name of this deployment
+
+spec:
+  replicas: 2         #Run 2 copies (pods) of the app
+
+  selector:
+    matchLabels:
+      app: notes-api  #This matches pods with this label
+  
+  template:
+    metadata:
+      labels:
+        app: notes-api  #Label assigned to pods
+      
+    spec:
+      containers:
+      - name: notes-api #Container name
+        image: walterroman/flask-notes-api # Your Docker image
+
+        ports:
+        - containerPort:  5000 #App runs on port 5000 inside container

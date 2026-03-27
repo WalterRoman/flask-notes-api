@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: notes-service #name of the service
+
+spec:
+  type: NodePort      #Exposes app outside clustee
+
+  selector:
+    app: notes-api    #Targets pods with this label
+  
+  ports:
+    - protocol: TCP
+      port: 80         # External port (what users hit)
+      targetPort: 5000 # Internal container port
+      nodePort: 30007  # Port on your machine (you access this)
